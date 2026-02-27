@@ -6,11 +6,11 @@ import matplotlib.pyplot as plt
 from fpdf import FPDF
 import pandas as pd
 
-# ---------- Folders ----------
+
 os.makedirs("reports", exist_ok=True)
 os.makedirs("charts", exist_ok=True)
 
-# ---------- EXCEL ----------
+
 file_name = "trips.xlsx"
 if not os.path.exists(file_name):
     wb = openpyxl.Workbook()
@@ -19,7 +19,7 @@ if not os.path.exists(file_name):
     ws.append(["ID","Destination","Days","Hotel","Food","Transport","Total","Mood","Notes","Date"])
     wb.save(file_name)
 
-# ---------- FUNCTIONS ----------
+
 def validate_float(var):
     try:
         return float(var.get())
@@ -94,7 +94,7 @@ def generate_report():
         messagebox.showinfo("Info","No trips recorded!")
         return
 
-    # Pie: Expenses
+   
     expenses = data[['Hotel','Food','Transport']].astype(float).sum()
     plt.figure(figsize=(5,5))
     plt.pie(expenses, labels=expenses.index, autopct='%1.1f%%', startangle=90,colors=['#3498db','#2ecc71','#e74c3c'])
@@ -102,7 +102,7 @@ def generate_report():
     plt.savefig("charts/expenses.png")
     plt.close()
 
-    # Bar: Top destinations
+   
     dest_counts = data['Destination'].value_counts()
     plt.figure(figsize=(6,4))
     dest_counts.plot(kind='bar',color='#00adb5')
@@ -111,7 +111,7 @@ def generate_report():
     plt.savefig("charts/destinations.png")
     plt.close()
 
-    # PDF
+ 
     pdf = FPDF()
     pdf.add_page()
     pdf.set_font("Arial","B",18)
@@ -129,7 +129,7 @@ def generate_report():
     pdf.output(f"reports/Travel_Report_{datetime.now().strftime('%d%m%Y_%H%M%S')}.pdf")
     messagebox.showinfo("Report","PDF saved in 'reports' folder!")
 
-# ---------- UI ----------
+
 root = tk.Tk()
 root.title("🌏 Smart Travel Planner")
 root.geometry("950x700")
@@ -140,10 +140,9 @@ style.theme_use("clam")
 style.configure("Treeview",background="#2b2b3c",foreground="white",rowheight=25,fieldbackground="#2b2b3c")
 style.configure("Treeview.Heading",background="#00adb5",foreground="white",font=("Arial",12,"bold"))
 
-# Title
 tk.Label(root,text="🌏 Smart Travel Expense & Mood Planner",font=("Arial",20,"bold"),fg="white",bg="#1e1e2f").pack(pady=10)
 
-# Input Frame
+
 frame = tk.Frame(root,bg="#2b2b3c",padx=20,pady=20)
 frame.pack(pady=10)
 
